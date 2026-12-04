@@ -8,12 +8,18 @@ ARG USERNAME=develop
 USER root
 
 # 安装项目级代码质检门禁与测试/基准依赖（置于源码 COPY 前以充分利用 Docker 缓存）
+# 注：Ubuntu 22.04 的 iwyu (8.17) 链接 LLVM 13，需搭配 libclang-common-13-dev 提供 stddef.h 等内置头文件；
+# 同时将 cc/c++ 默认替代项显式保持指向 base 镜像的 gcc/g++，避免 iwyu 依赖的 clang 劫持 CMake 默认编译器
 RUN apt-get update && apt-get install -y --no-install-recommends \
         clang-tidy \
+        iwyu \
+        libclang-common-13-dev \
         doxygen \
         python3-pip \
         libgtest-dev \
         libbenchmark-dev \
+    && update-alternatives --install /usr/bin/cc cc /usr/bin/gcc 100 \
+    && update-alternatives --install /usr/bin/c++ c++ /usr/bin/g++ 100 \
     && pip3 install --no-cache-dir \
         pre-commit \
         gitlint \
