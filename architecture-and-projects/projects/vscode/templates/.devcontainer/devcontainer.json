@@ -1,9 +1,6 @@
 {
   "name": "robotics-middleware-dev",
-  "build": {
-    "dockerfile": "Dockerfile.develop",
-    "context": ".."
-  },
+  "image": "robotics-develop:humble",
   "remoteUser": "develop",
   "workspaceFolder": "/workspace",
   "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=delegated",
